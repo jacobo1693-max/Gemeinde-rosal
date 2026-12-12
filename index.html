@@ -2008,6 +2008,30 @@
   .nh-tile.plain{ background:linear-gradient(145deg,#24465c 0%,#2f8fa3 100%); }
   .nh-tile.plain .wave{ position:absolute; z-index:1; top:26px; left:50%; transform:translateX(-50%); width:150px; height:110px; opacity:.95; }
   @media (max-width:760px){ .nh-tile{ height:210px; } .nh-tile-title{ font-size:1.25rem; } }
+
+  /* ===== Bekanntmachungen: Termin-Karten (neu) ===== */
+  .ann-cards, .announcements-content{ }
+  .announcements-content h3.ann-h3{ color:#fff; }
+  .ann-photo-card.ann-evt{ grid-column:1 / -1; display:grid; grid-template-columns:78px 1fr auto; gap:18px; align-items:center; padding:18px 20px; border-radius:18px; border:1px solid #d8e8f0; background:#fff; box-shadow:0 4px 16px rgba(36,70,92,.08); border-left:5px solid var(--blue); }
+  .ann-photo-card.ann-evt.acc-purple{ border-left-color:var(--purple); }
+  .ann-photo-card.ann-evt.acc-gold{ border-left-color:var(--gold); }
+  .ann-photo-card.ann-evt.acc-red{ border-left-color:var(--red); }
+  .ann-date-block{ display:flex; flex-direction:column; align-items:center; justify-content:center; width:78px; height:84px; border-radius:16px; color:#fff; background:linear-gradient(160deg,#24465c,#2f8fa3); box-shadow:0 4px 12px rgba(36,70,92,.22); }
+  .acc-purple .ann-date-block{ background:linear-gradient(160deg,#4a3080,#9679d9); }
+  .acc-gold .ann-date-block{ background:linear-gradient(160deg,#a8721c,#e0ab45); }
+  .acc-red .ann-date-block{ background:linear-gradient(160deg,#7a231e,#d1655e); }
+  .ann-date-block .dd{ font-size:2rem; font-weight:800; line-height:1; }
+  .ann-date-block .mm{ font-size:.72rem; font-weight:700; letter-spacing:.14em; margin-top:4px; opacity:.92; }
+  .ann-photo-card.ann-evt .ann-photo-card-badge{ color:var(--muted); text-transform:none; letter-spacing:0; font-size:.85rem; font-weight:700; margin-bottom:2px; }
+  .ann-photo-card.ann-evt .ann-photo-card-title{ font-size:1.25rem; margin-bottom:4px; }
+  .ann-photo-card.ann-evt .ann-photo-card-desc{ color:var(--text); font-size:.92rem; line-height:1.5; }
+  .ann-evt-icon{ width:62px; height:62px; border-radius:50%; background:#eef6fa; display:flex; align-items:center; justify-content:center; font-size:1.9rem; flex-shrink:0; }
+  .acc-purple .ann-evt-icon{ background:#f0eafa; } .acc-gold .ann-evt-icon{ background:#fbf1de; } .acc-red .ann-evt-icon{ background:#fbe9e7; }
+  @media (max-width:620px){
+    .ann-photo-card.ann-evt{ grid-template-columns:62px 1fr; gap:14px; padding:16px 14px; }
+    .ann-date-block{ width:62px; height:70px; border-radius:14px; } .ann-date-block .dd{ font-size:1.6rem; }
+    .ann-evt-icon{ display:none; }
+  }
 </style>
 </head>
 <body>
@@ -2783,15 +2807,28 @@ function addPhotoCard(container, dYmd, timeLabel, title, desc, imageSrc, imageIc
 // damit später mit setCardPhoto(key, 'datei.jpg') ein echtes Foto eingesetzt werden kann.
 function addPhotoCardTabs(container, item){
   const card = document.createElement('div');
-  card.className = 'ann-photo-card';
+  card.className = 'ann-photo-card ann-evt';
   card.dataset.photoKey = item.key;
+  const accent = {'🙏':'purple','🎵':'gold','🎄':'red'}[item.icon] || 'blue';
+  card.classList.add('acc-' + accent);
+
+  // Datum-Block (großer Tag + Monat)
+  const parts = String(item.dateLabel).split('•');
+  const dm = parts[0].trim().match(/^(\d+)\.?\s*([A-Za-zÄÖÜäöü]+)/);
+  const dateBlock = document.createElement('div');
+  dateBlock.className = 'ann-date-block';
+  if(dm){
+    dateBlock.innerHTML = '<span class="dd">' + dm[1] + '</span><span class="mm">' + dm[2].slice(0,3).toUpperCase() + '</span>';
+  } else {
+    dateBlock.innerHTML = '<span class="dd">' + (item.icon || '✝️') + '</span>';
+  }
 
   const content = document.createElement('div');
   content.className = 'ann-photo-card-content';
 
   const badge = document.createElement('div');
   badge.className = 'ann-photo-card-badge';
-  badge.textContent = item.dateLabel;
+  badge.textContent = parts.length > 1 ? '🕒 ' + parts.slice(1).join('•').trim().replace(/\bAM\b/g,'am').replace(/\bPM\b/g,'pm') : item.dateLabel;
 
   const titleEl = document.createElement('div');
   titleEl.className = 'ann-photo-card-title';
@@ -2828,23 +2865,25 @@ function addPhotoCardTabs(container, item){
   content.appendChild(tabs);
   content.appendChild(descEl);
 
-  let imgEl;
-  if(item.image){
-    imgEl = document.createElement('img');
+  card.appendChild(dateBlock);
+  card.appendChild(content);
+
+  // Echtes Foto nur, wenn eines angegeben ist (das alte kleine Kreuz-Bild wird nicht mehr gezeigt)
+  if(item.image && item.image !== 'cross-abendversammlung.jpg'){
+    const imgEl = document.createElement('img');
     imgEl.className = 'ann-photo-card-img';
     imgEl.src = item.image;
     imgEl.alt = item.title;
     imgEl.loading = 'lazy';
     imgEl.style.cursor = 'pointer';
     imgEl.onclick = function(){ openLightbox(imgEl.src, imgEl.alt); };
+    card.appendChild(imgEl);
   } else {
-    imgEl = document.createElement('div');
-    imgEl.className = 'ann-photo-card-img is-placeholder';
-    imgEl.textContent = item.icon || '✝️';
+    const ic = document.createElement('div');
+    ic.className = 'ann-evt-icon';
+    ic.textContent = item.icon || '✝️';
+    card.appendChild(ic);
   }
-
-  card.appendChild(content);
-  card.appendChild(imgEl);
   container.appendChild(card);
 }
 
@@ -3148,19 +3187,19 @@ if ('serviceWorker' in navigator) {
 (function invInit(){
   const EVENTS=[
    {id:'ernte',y:2026,m:11,d:8,c1:'#f7c85e',c2:'#fff4d6',ink:'#7a4a0e',icon:'🌾',
-    de:{t:'Erntedankfest',w:'Sonntag, 8. November 2026',z:'10:00 Uhr',x:'Mit gemeinsamem Mittagessen – jeder ist herzlich willkommen',v:'„Danket dem HERRN; denn er ist freundlich, und seine Güte währet ewiglich!“',r:'Psalm 107,1'},
+    de:{t:'Erntedankfest',w:'Sonntag, 8. November 2026',z:'10:00 am',x:'Mit gemeinsamem Mittagessen – jeder ist herzlich willkommen',v:'„Danket dem HERRN; denn er ist freundlich, und seine Güte währet ewiglich!“',r:'Psalm 107,1'},
     es:{t:'Fiesta de Acción de Gracias',w:'Domingo, 8 de noviembre de 2026',z:'10:00 am',x:'Con comida compartida – cualquier persona es bienvenida',v:'“Alabad á Jehová, porque él es bueno; porque para siempre es su misericordia.”',r:'Salmo 107:1'},
     en:{t:'Thanksgiving Service',w:'Sunday, November 8, 2026',z:'10:00 am',x:'With a shared lunch – everyone is welcome',v:'“O give thanks unto the LORD, for he is good: for his mercy endureth for ever.”',r:'Psalm 107:1'}},
    {id:'sing',y:2026,m:12,d:13,c1:'#8ecae6',c2:'#eef8fd',ink:'#1d4e66',icon:'🎵',
-    de:{t:'Singabend',w:'Sonntag, 13. Dezember 2026',z:'17:00 Uhr',x:'In der Kirche – danach Abendbrot im Gym',v:'„…mit Psalmen, Lobgesängen und geistlichen Liedern singt Gott dankbar in euren Herzen.“',r:'Kolosser 3,16'},
+    de:{t:'Singabend',w:'Sonntag, 13. Dezember 2026',z:'5:00 pm',x:'In der Kirche – danach Abendbrot im Gym',v:'„…mit Psalmen, Lobgesängen und geistlichen Liedern singt Gott dankbar in euren Herzen.“',r:'Kolosser 3,16'},
     es:{t:'Noche de Cantos',w:'Domingo, 13 de diciembre de 2026',z:'5:00 pm',x:'En la iglesia – después cena en el gimnasio',v:'“…con salmos é himnos y canciones espirituales, con gracia cantando en vuestros corazones al Señor.”',r:'Colosenses 3:16'},
     en:{t:'Singing Evening',w:'Sunday, December 13, 2026',z:'5:00 pm',x:'At the church – supper in the gym afterwards',v:'“…in psalms and hymns and spiritual songs, singing with grace in your hearts to the Lord.”',r:'Colossians 3:16'}},
    {id:'xmas',y:2026,m:12,d:25,c1:'#f2a4a0',c2:'#fff2f0',ink:'#7d2a26',icon:'🎄',
-    de:{t:'Weihnachtsbotschaft',w:'Freitag, 25. Dezember 2026',z:'10:00 Uhr',x:'Gottesdienst zur Geburt unseres Herrn',v:'„Denn euch ist heute der Heiland geboren, welcher ist Christus, der Herr.“',r:'Lukas 2,11'},
+    de:{t:'Weihnachtsbotschaft',w:'Freitag, 25. Dezember 2026',z:'10:00 am',x:'Gottesdienst zur Geburt unseres Herrn',v:'„Denn euch ist heute der Heiland geboren, welcher ist Christus, der Herr.“',r:'Lukas 2,11'},
     es:{t:'Mensaje de Navidad',w:'Viernes, 25 de diciembre de 2026',z:'10:00 am',x:'Servicio por el nacimiento de nuestro Señor',v:'“Que os ha nacido hoy un Salvador, que es Cristo el Señor.”',r:'Lucas 2:11'},
     en:{t:'Christmas Message',w:'Friday, December 25, 2026',z:'10:00 am',x:'Service for the birth of our Lord',v:'“For unto you is born this day a Saviour, which is Christ the Lord.”',r:'Luke 2:11'}},
    {id:'silv',y:2026,m:12,d:31,c1:'#b9a8e6',c2:'#f6f2ff',ink:'#3f2f73',icon:'🎉',
-    de:{t:'Silvesterabend',w:'Donnerstag, 31. Dezember 2026',z:'18:00 Uhr',x:'Gemeinsam das Jahr beschließen',v:'„Der HERR behüte deinen Ausgang und Eingang von nun an bis in Ewigkeit!“',r:'Psalm 121,8'},
+    de:{t:'Silvesterabend',w:'Donnerstag, 31. Dezember 2026',z:'6:00 pm',x:'Gemeinsam das Jahr beschließen',v:'„Der HERR behüte deinen Ausgang und Eingang von nun an bis in Ewigkeit!“',r:'Psalm 121,8'},
     es:{t:'Noche de Fin de Año',w:'Jueves, 31 de diciembre de 2026',z:'6:00 pm',x:'Despedimos el año juntos',v:'“Jehová guardará tu salida y tu entrada, desde ahora y para siempre.”',r:'Salmo 121:8'},
     en:{t:'New Year’s Eve Service',w:'Thursday, December 31, 2026',z:'6:00 pm',x:'Closing the year together',v:'“The LORD shall preserve thy going out and thy coming in from this time forth, and even for evermore.”',r:'Psalm 121:8'}}
   ];
