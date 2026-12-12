@@ -2032,6 +2032,30 @@
     .ann-date-block{ width:62px; height:70px; border-radius:14px; } .ann-date-block .dd{ font-size:1.6rem; }
     .ann-evt-icon{ display:none; }
   }
+
+  /* ===== Leitungsteam (neu) ===== */
+  .team-section{ display:flex; flex-direction:column; }
+  .team-section .card-header{ order:0; } .team-section .pastor-card{ order:1; } .team-section .team-grid{ order:2; }
+  .team-section .card-header .title{ font-size:1.25rem; }
+  .team-section .team-grid{ padding:10px 22px 10px; gap:18px; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); }
+  .team-section .team-card{ position:relative; background:#fff; border:1px solid #d8e8f0; border-radius:18px; padding:20px 20px 14px; box-shadow:0 4px 16px rgba(36,70,92,.08); text-align:center; transition:transform .2s, box-shadow .2s; }
+  .team-section .team-card:hover{ transform:translateY(-3px); box-shadow:0 10px 26px rgba(36,70,92,.16); }
+  .team-avatars{ display:flex; justify-content:center; margin:0 0 10px; }
+  .team-avatars span{ width:54px; height:54px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1.25rem; color:#fff; border:3px solid #fff; box-shadow:0 3px 10px rgba(36,70,92,.25); background:linear-gradient(145deg,#24465c,#2f8fa3); }
+  .team-avatars span + span{ margin-left:-14px; background:linear-gradient(145deg,#2f8fa3,#6fc0d2); }
+  .team-section .team-role{ display:inline-block; background:#e6f2f7; color:var(--blue); font-size:.68rem; letter-spacing:.1em; padding:4px 12px; border-radius:999px; margin-bottom:8px; }
+  .team-section .team-card.is-president .team-role{ background:#fbf1de; color:#a8721c; }
+  .team-section .team-name{ font-size:1.12rem; margin-bottom:10px; }
+  .team-section .team-phone{ background:#f4f9fc; border:none; border-radius:12px; padding:8px 8px 8px 14px; margin-top:7px; }
+  .team-section .team-phone:first-of-type{ border-top:none; }
+  .team-section .wa-btn{ padding:7px 13px; }
+  .team-section .pastor-card{ margin:8px 22px 14px; padding:26px 24px; background:linear-gradient(135deg,#24465c 0%,#2f8fa3 100%); border:none; border-radius:20px; color:#fff; box-shadow:0 8px 26px rgba(36,70,92,.25); }
+  .pastor-card .team-avatars span{ width:68px; height:68px; font-size:1.55rem; border-color:rgba(255,255,255,.9); background:#fff; color:#24465c; }
+  .pastor-card .team-avatars span + span{ background:#e6f2f7; }
+  .team-section .pastor-card .team-role{ background:rgba(255,255,255,.18); color:#fff; }
+  .team-section .pastor-card .team-name{ color:#fff; font-size:1.35rem; }
+  .team-section .pastor-card .team-phone{ background:rgba(255,255,255,.14); color:#fff; max-width:420px; margin-left:auto; margin-right:auto; justify-content:space-between; }
+  @media (max-width:600px){ .team-section .team-grid{ padding:8px 14px; } .team-section .pastor-card{ margin:6px 14px 12px; padding:22px 16px; } }
 </style>
 </head>
 <body>
@@ -3352,6 +3376,21 @@ async function loadSermonStats(){
     const o=c.textContent; c.textContent=ok?'✓ Kopiert!':'Nicht möglich'; c.classList.add('ok'); setTimeout(()=>{ c.textContent=o; c.classList.remove('ok'); },1800);
   });
   if(w) w.addEventListener('click',()=>{ window.open('https://wa.me/?text='+encodeURIComponent(cur()),'_blank'); });
+})();
+</script>
+
+<script>
+(function(){
+  document.querySelectorAll('.team-card, .pastor-card').forEach(c=>{
+    const n=c.querySelector('.team-name'); if(!n||c.querySelector('.team-avatars')) return;
+    const txt=n.textContent.replace(/\s+/g,' ').trim();
+    const m=txt.match(/^(\S+)\s*&\s*(\S+)\s+(.+)$/);
+    const ini=m?[m[1][0],m[2][0]]:[txt[0]];
+    const av=document.createElement('div'); av.className='team-avatars';
+    ini.forEach(x=>{ const sp=document.createElement('span'); sp.textContent=x.toUpperCase(); av.appendChild(sp); });
+    c.insertBefore(av,c.firstChild);
+    const r=c.querySelector('.team-role'); if(r && /Präsident/.test(r.textContent)) c.classList.add('is-president');
+  });
 })();
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
