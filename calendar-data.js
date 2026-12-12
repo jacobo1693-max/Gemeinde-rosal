@@ -564,7 +564,7 @@ function getNextGemeinschaftsabend(fromYear, fromMonth){
   }
   return null;
 }
-const CURRENT_BIBELTEXT_REF = 'Lukas 3:1-6';
+const CURRENT_BIBELTEXT_REF = 'Lukas 1:28-38';
 
 // Wer die Botschaft am Sonntag bringt - EIN Ort zum Ändern (steht im Abschluss der Bekanntmachungen).
 const CURRENT_SPEAKER = 'Pastor Hans Klassen';
