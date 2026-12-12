@@ -142,7 +142,12 @@ const monthsData = {
     label: "Januar 2027",
     events: {
       1: [ {c:'gold', t:'10:00 am – Neujahrsgottesdienst'} ],
+      6: [ {c:'purple', t:'7:30 pm – Gebetswoche · Thema 1: Er weidet uns auf grüner Aue'} ],
+      7: [ {c:'purple', t:'7:30 pm – Gebetswoche · Thema 2: Er erquickt unsere Seele'} ],
+      8: [ {c:'purple', t:'7:30 pm – Gebetswoche · Thema 3: Du bist bei uns'} ],
+      13: [ {c:'blue', t:'7:30 pm – Gebetsstunde · Thema 4: Unser Becher fließt über'} ],
       20: [ {c:'gold', t:'6:30 pm – Geschäftsversammlung'} ],
+      27: [ {c:'blue', t:'7:30 pm – Gebetsstunde · Thema 5: Er schenkt Güte und Barmherzigkeit'} ],
     }
   },
 
@@ -259,6 +264,31 @@ function getEventsFor(y, m, day){
   return computeDefaultWeeklyEvent(y, m, day);
 }
 const GLOBAL_UPCOMING = [
+  { year:2027, month:1, day:6, date:'6.–8. Januar 2027', badge:'purple', icon:'🙏', title:'Gebetswoche – Psalm 23', desc:'7:30 pm – drei Abende mit Gebetsthemen; zwei weitere Themen am 13. und 27. Januar',
+    schedule: {
+      de: [
+        'Mittwoch, 6. Januar – Thema 1: Er weidet uns auf grüner Aue (Psalm 23,2)',
+        'Donnerstag, 7. Januar – Thema 2: Er erquickt unsere Seele (Psalm 23,3)',
+        'Freitag, 8. Januar – Thema 3: Du bist bei uns (Psalm 23,4)',
+        'Mittwoch, 13. Januar – Thema 4: Unser Becher fließt über (Psalm 23,5)',
+        'Mittwoch, 27. Januar – Thema 5: Er schenkt Güte und Barmherzigkeit (Psalm 23,6)'
+      ],
+      es: [
+        'Miércoles 6 de enero – Tema 1: Nos apacienta en verdes praderas (Salmo 23:2)',
+        'Jueves 7 de enero – Tema 2: Reconforta nuestra alma (Salmo 23:3)',
+        'Viernes 8 de enero – Tema 3: Tú estás con nosotros (Salmo 23:4)',
+        'Miércoles 13 de enero – Tema 4: Nuestra copa rebosa (Salmo 23:5)',
+        'Miércoles 27 de enero – Tema 5: Concede bondad y misericordia (Salmo 23:6)'
+      ],
+      en: [
+        'Wednesday, January 6 – Topic 1: He Leads Us to Green Pastures (Psalm 23:2)',
+        'Thursday, January 7 – Topic 2: He Restores Our Souls (Psalm 23:3)',
+        'Friday, January 8 – Topic 3: You Are with Us (Psalm 23:4)',
+        'Wednesday, January 13 – Topic 4: Our Cup Runs Over (Psalm 23:5)',
+        'Wednesday, January 27 – Topic 5: He Provides Goodness and Mercy (Psalm 23:6)'
+      ]
+    }
+  },
   { year:2026, month:12, day:13, date:'13. Dezember 2026',          badge:'purple', icon:'🎵', title:'Singabend', desc:'5:00 pm – in der Kirche, danach Abendbrot im Gym',
     schedule: {
       de: [
