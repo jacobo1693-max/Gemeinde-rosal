@@ -128,7 +128,7 @@ const monthsData = {
     label: "Dezember 2026",
     events: {
       13: [ {c:'blue', t:'10:00 am – Hauptgottesdienst und Sonntagsschule'}, {c:'purple', t:'5:00 pm – Singabend in der Kirche, danach Abendbrot im Gym'} ],
-      16: [ {c:'grey', t:'Keine Gebetsstunde'} ],
+      16: [ {c:'grey', t:'Diesen Mittwoch keine Gebetsstunde'} ],
       17: [ {c:'green', t:'Weihnachtsprogramm der Schule'} ],
       19: [ {c:'grey', t:'Kein Männerfrühstück'} ],
       23: [ {c:'grey', t:'Keine Gebetsstunde'} ],

@@ -1968,6 +1968,36 @@
   .nh-sermon.feat audio{ height:40px; }
   .predigt-item.is-latest{ border-left:4px solid var(--blue); background:#eef6fa; position:relative; }
   .predigt-item.is-latest::before{ content:'NEU'; position:absolute; top:12px; right:14px; background:var(--blue); color:#fff; font-size:.62rem; font-weight:800; letter-spacing:.1em; padding:2px 9px; border-radius:999px; }
+
+  /* ===== Bibeltext der Woche (neu) ===== */
+  .bibeltext-section{ background:linear-gradient(160deg,#eaf4f9 0%,#ffffff 55%,#eef7fb 100%); border:1px solid #cfe3ee; border-radius:20px; overflow:hidden; box-shadow:0 8px 30px rgba(36,70,92,.10); position:relative; }
+  .bibeltext-section .card-header{ padding:30px 34px 4px; flex-direction:column; align-items:flex-start; gap:4px; }
+  .bibeltext-section .card-header .title{ font-size:.78rem; letter-spacing:.16em; text-transform:uppercase; color:var(--blue); font-weight:800; }
+  .bibeltext-section .card-header .ann-date{ font-family:Georgia,'Times New Roman',serif; font-size:2.3rem; font-weight:700; color:var(--navy); line-height:1.1; }
+  .bt-for{ font-size:.9rem; color:var(--muted); margin-top:2px; }
+  .bibeltext-section .bt-wrap{ padding:10px 34px 34px; }
+  .bibeltext-section .bt-tabs{ margin-bottom:18px; }
+  .bibeltext-section .bt-tab{ padding:7px 16px; font-size:.8rem; }
+  .bibeltext-section .bt-panel-wrap{ background:#fff; border:1px solid #d8e8f0; border-left:1px solid #d8e8f0; border-radius:16px; padding:34px 36px 28px; box-shadow:0 4px 18px rgba(36,70,92,.07); }
+  .bibeltext-section .bt-quote-mark{ font-size:9rem; top:-26px; left:18px; opacity:.09; color:var(--blue); }
+  .bibeltext-section .bt-panel-label{ font-size:.74rem; letter-spacing:.14em; text-transform:uppercase; color:var(--blue); font-weight:800; margin-bottom:14px; }
+  .bibeltext-section .bt-panel-label em{ font-style:normal; color:var(--muted); font-weight:600; }
+  .bibeltext-section .bt-panel p{ font-family:Georgia,'Times New Roman',serif; font-size:1.18rem; line-height:1.9; color:#1f3342; }
+  .bibeltext-section .bt-panel p sup{ font-family:'Segoe UI',Roboto,Arial,sans-serif; color:var(--blue); font-size:.62rem; }
+  .bt-actions{ display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; align-items:center; }
+  .bt-act{ border:1.5px solid var(--blue); background:#fff; color:var(--blue); font-weight:700; font-size:.84rem; padding:10px 18px; border-radius:999px; cursor:pointer; text-decoration:none; font-family:inherit; }
+  .bt-act:hover{ background:#eef6fa; }
+  .bt-act.wa{ background:#25d366; border-color:#25d366; color:#fff; }
+  .bt-act.wa:hover{ background:#1ebc59; }
+  .bt-act.ok{ background:var(--blue); color:#fff; }
+  @media (max-width:600px){
+    .bibeltext-section .card-header{ padding:24px 20px 2px; }
+    .bibeltext-section .card-header .ann-date{ font-size:1.8rem; }
+    .bibeltext-section .bt-wrap{ padding:8px 14px 24px; }
+    .bibeltext-section .bt-panel-wrap{ padding:26px 18px 20px; }
+    .bibeltext-section .bt-panel p{ font-size:1.04rem; line-height:1.8; }
+    .bt-act{ flex:1 1 auto; text-align:center; }
+  }
 </style>
 </head>
 <body>
@@ -2174,8 +2204,9 @@
 
 <section class="card bibeltext-section" id="bibeltext">
   <div class="card-header">
-    <div class="title">📜 Bibeltext</div>
+    <div class="title">📜 Bibeltext der Woche</div>
     <div class="ann-date" id="bibeltextDate">Lukas 3:1-6</div>
+    <div class="bt-for" id="btFor"></div>
   </div>
 
   <div class="bt-wrap">
@@ -2231,6 +2262,11 @@
         <sup>5</sup> Every valley shall be filled, and every mountain and hill shall be brought low; and the crooked shall be made straight, and the rough ways shall be made smooth;
         <sup>6</sup> And all flesh shall see the salvation of God.</p>
       </div>
+    </div>
+    <div class="bt-actions" id="btActions">
+      <button class="bt-act" id="btCopy" type="button">📋 Kopieren</button>
+      <button class="bt-act wa" id="btWa" type="button">💬 Per WhatsApp teilen</button>
+      <a class="bt-act" href="https://www.bible.com/de/bible/563" target="_blank" rel="noopener">📖 Ganze Bibel online</a>
     </div>
   </div>
 </section>
@@ -3234,6 +3270,29 @@ async function loadSermonStats(){
   <img id="lightboxImg" src="" alt="">
 </div>
 
+
+<script>
+(function(){
+  const MON=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+  const f=document.getElementById('btFor');
+  if(f){ const d=new Date(); const add=(7-d.getDay())%7; d.setDate(d.getDate()+add);
+    f.textContent='Zum Gottesdienst am Sonntag, '+d.getDate()+'. '+MON[d.getMonth()]+' '+d.getFullYear(); }
+  function cur(){
+    const p=document.querySelector('.bt-panel.active'); if(!p) return '';
+    const lab=p.querySelector('.bt-panel-label'); const ref=(document.getElementById('bibeltextDate')||{}).textContent||'';
+    const lang=(lab&&lab.querySelector('em'))?lab.querySelector('em').textContent.replace(/[()]/g,''):'';
+    let txt=''; p.querySelectorAll('p').forEach(x=>{ txt+=x.innerText.replace(/\s+/g,' ').trim()+'\n'; });
+    return ref.trim()+(lang?' ('+lang+')':'')+'\n\n'+txt.trim()+'\n\nGemeinde Gottes Rosal · gemeindegottesrosal.org';
+  }
+  const c=document.getElementById('btCopy'), w=document.getElementById('btWa');
+  if(c) c.addEventListener('click',async()=>{
+    const t=cur(); let ok=false;
+    try{ await navigator.clipboard.writeText(t); ok=true; }catch(e){ try{ const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); ok=document.execCommand('copy'); ta.remove(); }catch(_){} }
+    const o=c.textContent; c.textContent=ok?'✓ Kopiert!':'Nicht möglich'; c.classList.add('ok'); setTimeout(()=>{ c.textContent=o; c.classList.remove('ok'); },1800);
+  });
+  if(w) w.addEventListener('click',()=>{ window.open('https://wa.me/?text='+encodeURIComponent(cur()),'_blank'); });
+})();
+</script>
 <script defer src="/_vercel/insights/script.js"></script>
 
 <style id="qbar-css">
