@@ -2056,6 +2056,27 @@
   .team-section .pastor-card .team-name{ color:#fff; font-size:1.35rem; }
   .team-section .pastor-card .team-phone{ background:rgba(255,255,255,.14); color:#fff; max-width:420px; margin-left:auto; margin-right:auto; justify-content:space-between; }
   @media (max-width:600px){ .team-section .team-grid{ padding:8px 14px; } .team-section .pastor-card{ margin:6px 14px 12px; padding:22px 16px; } }
+
+  /* ===== Predigten-Liste (neu) ===== */
+  .predigten-section .card-header .pd-count{ font-size:.85rem; color:var(--muted); font-weight:600; }
+  .pd-toolbar{ padding:2px 22px 6px; }
+  .pd-search{ width:100%; border:1.5px solid #cfe3ee; border-radius:999px; padding:12px 18px 12px 44px; font:inherit; font-size:.95rem; color:var(--text); background:#fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232f8fa3' stroke-width='2.2' stroke-linecap='round'><circle cx='11' cy='11' r='7'/><path d='M20 20l-3.5-3.5'/></svg>") no-repeat 16px center/20px; }
+  .pd-search:focus{ outline:none; border-color:var(--blue); box-shadow:0 0 0 3px rgba(47,143,163,.15); }
+  .pd-month{ font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; color:var(--blue); font-weight:800; margin:10px 2px -4px; display:flex; align-items:center; gap:12px; }
+  .pd-month::after{ content:''; flex:1; height:1px; background:#d8e8f0; }
+  .predigten-section .predigt-item{ display:grid; grid-template-columns:62px 1fr; column-gap:16px; row-gap:2px; align-items:start; background:#fff; border:1px solid #d8e8f0; border-radius:16px; padding:16px 18px; box-shadow:0 3px 12px rgba(36,70,92,.06); }
+  .predigten-section .predigt-item > *:not(.pd-date){ grid-column:2; }
+  .predigten-section .predigt-item .predigt-title{ display:none; }
+  .pd-date{ grid-column:1; grid-row:1 / span 4; width:62px; height:68px; border-radius:14px; color:#fff; background:linear-gradient(160deg,#24465c,#2f8fa3); display:flex; flex-direction:column; align-items:center; justify-content:center; box-shadow:0 3px 10px rgba(36,70,92,.2); }
+  .pd-date .dd{ font-size:1.6rem; font-weight:800; line-height:1; } .pd-date .mm{ font-size:.66rem; letter-spacing:.14em; font-weight:700; margin-top:3px; opacity:.92; }
+  .pd-title{ font-weight:800; color:var(--navy); font-size:1.05rem; line-height:1.25; }
+  .predigten-section .predigt-meta{ margin-bottom:8px; }
+  .predigten-section .predigt-item audio{ height:40px; }
+  .pd-more{ align-self:center; border:1.5px solid var(--blue); background:#fff; color:var(--blue); font-weight:700; font-size:.9rem; padding:11px 26px; border-radius:999px; cursor:pointer; font-family:inherit; margin-top:4px; }
+  .pd-more:hover{ background:#eef6fa; }
+  .pd-hide{ display:none !important; }
+  .pd-none{ color:var(--muted); font-size:.92rem; padding:10px 4px; }
+  @media (max-width:560px){ .pd-toolbar{ padding:2px 14px 6px; } .predigten-section .predigt-item{ grid-template-columns:54px 1fr; column-gap:12px; padding:14px; } .pd-date{ width:54px; height:60px; } .pd-date .dd{ font-size:1.35rem; } }
 </style>
 </head>
 <body>
@@ -2358,7 +2379,9 @@
 <section class="card predigten-section" id="predigten">
   <div class="card-header">
     <div class="title">🎤 Predigten</div>
+    <div class="pd-count" id="pdCount"></div>
   </div>
+  <div class="pd-toolbar"><input type="search" class="pd-search" id="pdSearch" placeholder="Predigt suchen …" aria-label="Predigt suchen"></div>
   <div class="predigten-body" id="predigtenList">
     <div class="predigt-item">
       <div class="predigt-title">Predigt vom 1. November 2026 – Die Kraft des Gebets</div>
@@ -3391,6 +3414,53 @@ async function loadSermonStats(){
     c.insertBefore(av,c.firstChild);
     const r=c.querySelector('.team-role'); if(r && /Präsident/.test(r.textContent)) c.classList.add('is-president');
   });
+})();
+</script>
+
+<script>
+(function(){
+  const list=document.getElementById('predigtenList'); if(!list) return;
+  const items=[...list.querySelectorAll('.predigt-item')];
+  const MON={Januar:'JAN',Februar:'FEB','März':'MÄR',April:'APR',Mai:'MAI',Juni:'JUN',Juli:'JUL',August:'AUG',September:'SEP',Oktober:'OKT',November:'NOV',Dezember:'DEZ'};
+  let lastKey='';
+  items.forEach(it=>{
+    const t=it.querySelector('.predigt-title'); if(!t) return;
+    const txt=t.textContent.replace(/\s+/g,' ').trim();
+    const m=txt.match(/(\d{1,2})\.\s*([A-Za-zÄÖÜäöü]+)\s+(\d{4})(?:\s*[–-]\s*(.+))?/);
+    const d=document.createElement('div'); d.className='pd-date';
+    const nt=document.createElement('div'); nt.className='pd-title';
+    if(m){
+      d.innerHTML='<span class="dd">'+m[1]+'</span><span class="mm">'+(MON[m[2]]||m[2].slice(0,3).toUpperCase())+'</span>';
+      nt.textContent=m[4]?m[4].trim():'Sonntagspredigt';
+      const key=m[2]+' '+m[3];
+      if(key!==lastKey){ const h=document.createElement('div'); h.className='pd-month'; h.textContent=key; h.dataset.month=key; list.insertBefore(h,it); lastKey=key; }
+      it.dataset.month=key;
+    } else { d.innerHTML='<span class="dd">🎤</span>'; nt.textContent=txt; }
+    it.dataset.search=txt.toLowerCase();
+    it.insertBefore(nt,it.firstChild); it.insertBefore(d,it.firstChild);
+  });
+  const LIMIT=6; let expanded=false, q='';
+  const more=document.createElement('button'); more.type='button'; more.className='pd-more'; list.appendChild(more);
+  const none=document.createElement('div'); none.className='pd-none pd-hide'; none.textContent='Keine Predigt gefunden.'; list.appendChild(none);
+  const cnt=document.getElementById('pdCount'); if(cnt) cnt.textContent=items.length+' Predigten';
+  function apply(){
+    let shown=0, matching=0; const monthsShown=new Set();
+    items.forEach(it=>{
+      const ok=!q||(it.dataset.search||'').includes(q);
+      if(ok) matching++;
+      const vis=ok&&(expanded||q||shown<LIMIT);
+      if(vis){ shown++; if(it.dataset.month) monthsShown.add(it.dataset.month); }
+      it.classList.toggle('pd-hide',!vis);
+    });
+    list.querySelectorAll('.pd-month').forEach(h=>h.classList.toggle('pd-hide',!monthsShown.has(h.dataset.month)));
+    none.classList.toggle('pd-hide',matching>0);
+    const rest=items.length-LIMIT;
+    more.classList.toggle('pd-hide',!!q||rest<=0);
+    more.textContent=expanded?'Weniger anzeigen ↑':'Ältere Predigten anzeigen ('+rest+') ↓';
+  }
+  more.addEventListener('click',()=>{ expanded=!expanded; apply(); });
+  const si=document.getElementById('pdSearch'); if(si) si.addEventListener('input',()=>{ q=si.value.trim().toLowerCase(); apply(); });
+  apply();
 })();
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
