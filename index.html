@@ -1877,10 +1877,6 @@
   .nh-btn{ background:var(--blue); color:#fff; text-decoration:none; font-weight:700; font-size:.85rem; padding:13px 22px; border-radius:5px; letter-spacing:.05em; }
   .nh-btn:hover{ background:var(--navy); }
   .nh-tiles{ max-width:1100px; margin:0 auto 40px; padding:0 14px; display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
-  .nh-tile{ position:relative; display:block; height:210px; overflow:hidden; border:6px solid #fff; box-shadow:0 2px 10px rgba(0,0,0,.12); background:#24465c; }
-  .nh-tile img{ width:100%; height:100%; object-fit:cover; display:block; filter:grayscale(.35); transition:transform .4s; }
-  .nh-tile:hover img{ transform:scale(1.06); }
-  .nh-tile-label{ position:absolute; left:-6px; bottom:22px; background:var(--blue); color:#fff; font-weight:700; padding:9px 20px 9px 22px; box-shadow:0 2px 6px rgba(0,0,0,.3); }
   .nh-cols{ max-width:1100px; margin:0 auto 40px; padding:0 14px; display:grid; grid-template-columns:2fr 1fr; gap:36px; }
   .nh-h{ font-size:1.4rem; font-weight:400; color:var(--navy); margin:0 0 6px; padding-bottom:10px; border-bottom:3px solid #eadfca; }
   .nh-ev{ display:flex; gap:18px; align-items:center; padding:14px 0; border-bottom:1px solid #eadfca; }
@@ -1907,7 +1903,6 @@
   :root{ --navy:#24465c; --navy-dark:#173243; --blue:#2f8fa3; --bg:#f4f9fc; --card-bg:#ffffff; --text:#22333f; --muted:#6a7f8e; --border:#dce8ef; }
   .nh-count div{ background:#e6f2f7; } .nh-next{ background:#fff; } .nh-sermon{ background:#fff; }
   .nh-h{ border-bottom-color:#dce8ef; } .nh-ev{ border-bottom-color:#dce8ef; }
-  .nh-tile{ background:#cfe9f3; } .nh-tile img{ filter:none; }
   .nh-hero-sub,.nh-hero-tag{ text-shadow:0 1px 3px rgba(20,50,80,.7),0 2px 14px rgba(20,50,80,.6); font-weight:600; }
   .nh-hero-inner{ margin-top:-30px; }
 
@@ -1998,6 +1993,21 @@
     .bibeltext-section .bt-panel p{ font-size:1.04rem; line-height:1.8; }
     .bt-act{ flex:1 1 auto; text-align:center; }
   }
+
+  /* ===== Kacheln (neu) ===== */
+  .nh-tile{ position:relative; display:flex; flex-direction:column; justify-content:flex-end; height:270px; border-radius:18px; overflow:hidden; text-decoration:none; color:#fff; background:#24465c; box-shadow:0 6px 22px rgba(36,70,92,.18); transition:transform .25s, box-shadow .25s; }
+  .nh-tile:hover{ transform:translateY(-4px); box-shadow:0 12px 30px rgba(36,70,92,.28); }
+  .nh-tile img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s; }
+  .nh-tile:hover img{ transform:scale(1.07); }
+  .nh-tile::after{ content:''; position:absolute; inset:0; background:linear-gradient(to top, rgba(14,36,52,.88) 0%, rgba(14,36,52,.45) 38%, rgba(14,36,52,0) 70%); }
+  .nh-tile-body{ position:relative; z-index:2; padding:22px 22px 20px; }
+  .nh-tile-title{ font-size:1.45rem; font-weight:800; line-height:1.15; margin:0 0 4px; text-shadow:0 2px 8px rgba(0,0,0,.35); }
+  .nh-tile-sub{ font-size:.9rem; opacity:.92; line-height:1.35; max-width:88%; }
+  .nh-tile-go{ position:absolute; z-index:2; right:18px; bottom:18px; width:38px; height:38px; border-radius:50%; background:rgba(255,255,255,.95); color:#24465c; display:flex; align-items:center; justify-content:center; font-weight:800; transition:transform .25s; }
+  .nh-tile:hover .nh-tile-go{ transform:translateX(4px); }
+  .nh-tile.plain{ background:linear-gradient(145deg,#24465c 0%,#2f8fa3 100%); }
+  .nh-tile.plain .wave{ position:absolute; z-index:1; top:26px; left:50%; transform:translateX(-50%); width:150px; height:110px; opacity:.95; }
+  @media (max-width:760px){ .nh-tile{ height:210px; } .nh-tile-title{ font-size:1.25rem; } }
 </style>
 </head>
 <body>
@@ -2054,9 +2064,21 @@
 </div>
 
 <div class="nh-tiles">
-  <a class="nh-tile" href="wir-sind.html"><img src="cross-abendversammlung.jpg" alt=""><span class="nh-tile-label">Wer wir sind</span></a>
-  <a class="nh-tile" href="https://www.bible.com/de/bible/563" target="_blank" rel="noopener"><img src="bibel-foto.jpg" alt=""><span class="nh-tile-label">Plautdietsche Bibel</span></a>
-  <a class="nh-tile" href="#predigten"><img src="cross-abendversammlung.jpg" alt="" style="object-position:30% 70%;filter:grayscale(.6)"><span class="nh-tile-label">Predigten</span></a>
+  <a class="nh-tile" href="wir-sind.html">
+    <img src="hero-foto.jpg" alt="Unsere Kirche in Rosal" style="object-position:48% 72%">
+    <div class="nh-tile-body"><div class="nh-tile-title">Wer wir sind</div><div class="nh-tile-sub">Unsere Gemeinde kennenlernen</div></div>
+    <span class="nh-tile-go">→</span>
+  </a>
+  <a class="nh-tile" href="https://www.bible.com/de/bible/563" target="_blank" rel="noopener">
+    <img src="bibel-foto.jpg" alt="Die Heilige Schrift" style="object-position:50% 55%">
+    <div class="nh-tile-body"><div class="nh-tile-title">Plautdietsche Bibel</div><div class="nh-tile-sub">Das Wort Gottes online lesen</div></div>
+    <span class="nh-tile-go">→</span>
+  </a>
+  <a class="nh-tile plain" href="#predigten">
+    <svg class="wave" viewBox="0 0 150 110" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><rect x="57" y="8" width="36" height="58" rx="18"/><path d="M38 52a37 37 0 0 0 74 0M75 89v16M56 105h38"/><path d="M12 40v22M24 30v42M126 30v42M138 40v22" opacity=".55"/></svg>
+    <div class="nh-tile-body"><div class="nh-tile-title">Predigten</div><div class="nh-tile-sub">Die neuesten Botschaften anhören</div></div>
+    <span class="nh-tile-go">→</span>
+  </a>
 </div>
 
 <section class="nh-inv" id="einladungen">
