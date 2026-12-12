@@ -142,9 +142,9 @@ const monthsData = {
     label: "Januar 2027",
     events: {
       1: [ {c:'gold', t:'10:00 am – Neujahrsgottesdienst'} ],
-      6: [ {c:'purple', t:'7:30 pm – Gebetswoche · Thema 1: Er weidet uns auf grüner Aue'} ],
-      7: [ {c:'purple', t:'7:30 pm – Gebetswoche · Thema 2: Er erquickt unsere Seele'} ],
-      8: [ {c:'purple', t:'7:30 pm – Gebetswoche · Thema 3: Du bist bei uns'} ],
+      6: [ {c:'purple', t:'7:30 pm – Gebetsstunde · Thema 1: Er weidet uns auf grüner Aue'} ],
+      7: [ {c:'purple', t:'7:30 pm – Gebetsstunde · Thema 2: Er erquickt unsere Seele'} ],
+      8: [ {c:'purple', t:'7:30 pm – Gebetsstunde · Thema 3: Du bist bei uns'} ],
       13: [ {c:'blue', t:'7:30 pm – Gebetsstunde · Thema 4: Unser Becher fließt über'} ],
       20: [ {c:'gold', t:'6:30 pm – Geschäftsversammlung'} ],
       27: [ {c:'blue', t:'7:30 pm – Gebetsstunde · Thema 5: Er schenkt Güte und Barmherzigkeit'} ],
@@ -264,7 +264,7 @@ function getEventsFor(y, m, day){
   return computeDefaultWeeklyEvent(y, m, day);
 }
 const GLOBAL_UPCOMING = [
-  { year:2027, month:1, day:6, date:'6.–8. Januar 2027', badge:'purple', icon:'🙏', title:'Gebetswoche – Psalm 23', desc:'7:30 pm – drei Abende mit Gebetsthemen; zwei weitere Themen am 13. und 27. Januar',
+  { year:2027, month:1, day:6, date:'6.–8. Januar 2027', badge:'purple', icon:'🙏', title:'Gebetsstunde – Themen zu Psalm 23', desc:'7:30 pm – Gebetsthemen am 6., 7., 8., 13. und 27. Januar',
     schedule: {
       de: [
         'Mittwoch, 6. Januar – Thema 1: Er weidet uns auf grüner Aue (Psalm 23,2)',
