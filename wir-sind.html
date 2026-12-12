@@ -7,14 +7,14 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <style>
   :root{
-    --navy: #3c2a1e;
-    --navy-dark: #2a1d14;
-    --blue: #6f4e37;
-    --bg: #f6efe3;
+    --navy: #24465c;
+    --navy-dark: #173243;
+    --blue: #2f8fa3;
+    --bg: #f4f9fc;
     --card-bg: #ffffff;
-    --text: #2b2620;
-    --muted: #8a8172;
-    --border: #e8e2d3;
+    --text: #22333f;
+    --muted: #6a7f8e;
+    --border: #dce8ef;
   }
   *{box-sizing:border-box;}
   body{
@@ -199,7 +199,7 @@
     margin: 0 0 26px;
   }
   .intro-box{
-    background: #f7f2ea;
+    background: #eef6fa;
     border: 1px solid var(--border);
     border-radius: 8px;
     padding: 18px 20px;
@@ -237,6 +237,29 @@
     font-size:0.92rem;
   }
   .back-link:hover{ text-decoration:underline; }
+
+  /* ===== Neuer Stil: Banner + Menü über dem Foto ===== */
+  body{ padding-top:0 !important; }
+  .nh-hero-sm{ position:relative; text-align:center; color:#fff; min-height:300px; display:flex; align-items:center; justify-content:center;
+    background: linear-gradient(rgba(10,25,40,.5), rgba(10,25,40,.3) 60%, rgba(10,25,40,.1)), url('hero-foto.jpg') center 78%/cover no-repeat, #24465c;
+    padding:110px 20px 50px; }
+  .nh-hero-sm h1{ margin:0 0 8px; font-size:2.3rem; color:#fff; text-shadow:0 2px 12px rgba(10,25,40,.6); }
+  .nh-hero-sm p{ margin:0; letter-spacing:.14em; text-transform:uppercase; font-size:.95rem; font-weight:600; color:#fff; text-shadow:0 1px 3px rgba(10,25,40,.7),0 2px 14px rgba(10,25,40,.6); }
+  main .icon, main > h1, main > h1.page-title{ display:none; }
+  main{ margin-top:40px !important; }
+  header.site-header{ background:transparent; border-bottom:none; box-shadow:none; transition:background .25s, box-shadow .25s; }
+  header.site-header .brand-text .name, header.site-header .brand-text .tag,
+  header.site-header nav.main-nav a, header.site-header .nav-dropbtn{ color:#fff; text-shadow:0 1px 6px rgba(20,50,80,.55); transition:color .25s; }
+  header.site-header .menu-toggle span{ background:#fff; box-shadow:0 1px 4px rgba(20,50,80,.5); }
+  header.site-header .nav-dropdown-content a{ color:var(--navy); text-shadow:none; }
+  header.site-header.scrolled, header.site-header.menu-open{ background:#fff; box-shadow:0 2px 10px rgba(36,70,92,.12); }
+  header.site-header.scrolled .brand-text .name, header.site-header.menu-open .brand-text .name,
+  header.site-header.scrolled nav.main-nav a, header.site-header.menu-open nav.main-nav a,
+  header.site-header.scrolled .nav-dropbtn, header.site-header.menu-open .nav-dropbtn{ color:var(--navy); text-shadow:none; }
+  header.site-header.scrolled .brand-text .tag, header.site-header.menu-open .brand-text .tag{ color:var(--muted); text-shadow:none; }
+  header.site-header.scrolled .menu-toggle span, header.site-header.menu-open .menu-toggle span{ background:var(--navy); box-shadow:none; }
+  nav.main-nav{ gap:20px; } nav.main-nav a, .nav-dropbtn{ white-space:nowrap; font-size:.9rem; } .brand-text .name{ white-space:nowrap; }
+  @media (max-width:880px){ header.site-header nav.main-nav a, header.site-header .nav-dropbtn{ color:var(--navy); text-shadow:none; } .nh-hero-sm{ min-height:250px; padding-top:100px; } .nh-hero-sm h1{ font-size:1.8rem; } }
 </style>
 </head>
 <body>
@@ -270,6 +293,8 @@
     <a href="index.html#kontakt">Kontakt</a>
   </nav>
 </header>
+
+<section class="nh-hero-sm"><div><h1>Wir sind</h1><p>Gemeinde Gottes Rosal</p></div></section>
 
 <main>
   <div class="icon">🤝</div>
@@ -311,6 +336,15 @@
       btn.parentElement.classList.toggle('open');
     });
   });
+</script>
+<script>
+(function(){
+  const h=document.querySelector('header.site-header'); if(!h) return;
+  function upd(){ h.classList.toggle('scrolled', window.scrollY>40); }
+  window.addEventListener('scroll',upd,{passive:true}); upd();
+  const t=document.getElementById('menuToggle');
+  if(t) t.addEventListener('click',()=>setTimeout(()=>h.classList.toggle('menu-open',document.getElementById('mainNav').classList.contains('open')),0));
+})();
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
