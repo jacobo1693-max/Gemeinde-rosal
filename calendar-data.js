@@ -133,6 +133,7 @@ const monthsData = {
       19: [ {c:'grey', t:'Kein Männerfrühstück'} ],
       23: [ {c:'grey', t:'Keine Gebetsstunde'} ],
       25: [ {c:'red', t:'10:00 am – Weihnachtsbotschaft'} ],
+      27: [ {c:'blue', t:'10:00 am – Hauptgottesdienst (keine Sonntagsschule)'} ],
       30: [ {c:'grey', t:'Keine Gebetsstunde'} ],
       31: [ {c:'purple', t:'6:00 pm – Silvesterabend'} ],
     },
